@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faxco77assets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        hsl(220,20%,3%);
+      --fg:        hsl(0,0%,98%);
+      --primary:   #0496c7;
+      --accent:    #38bdf8;
+      --muted-fg:  hsl(215,10%,55%);
+      --border:    hsl(220,18%,14%);
+      --card:      hsl(220,20%,6%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse at 20% 40%, rgba(4,150,199,.07), transparent 40%),
+        radial-gradient(ellipse at 80% 20%, rgba(4,120,180,.06), transparent 40%),
+        radial-gradient(ellipse at 60% 80%, rgba(14,165,233,.04), transparent 35%);
+      background-attachment: fixed;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    img { display: block; }
+
+    /* ── NAVBAR ─────────────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid transparent;
+      transition: background .3s, backdrop-filter .3s, border-color .3s, padding .3s, box-shadow .3s;
+      animation: slideDown .5s ease-out;
+    }
+    #navbar.scrolled {
+      background: rgba(7,10,18,.82);
+      backdrop-filter: blur(14px);
+      border-color: rgba(4,150,199,.12);
+      box-shadow: 0 4px 24px rgba(4,150,199,.06);
+      padding: .75rem 0;
+    }
+    @keyframes slideDown { from { transform:translateY(-100%); } to { transform:translateY(0); } }
+
+    .nav-inner {
+      max-width: 80rem; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: .6rem;
+      font-family: 'Berlin Sans FB Demi', 'Berlin Sans FB', 'Nunito', sans-serif;
+      font-size: 1.3rem; letter-spacing: .04em; color: #fff;
+      transition: color .2s;
+    }
+    .nav-brand:hover { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: .25rem; }
+    .nav-link {
+      padding: .5rem 1rem; border-radius: 999px; font-size: .875rem; font-weight: 700;
+      color: var(--muted-fg); transition: color .2s, background .2s;
+    }
+    .nav-link:hover { color: var(--primary); background: rgba(4,150,199,.07); }
+    .nav-burger {
+      display: none; padding: .5rem; border-radius: .5rem;
+      color: #fff; transition: background .2s;
+    }
+    .nav-burger:hover { background: rgba(255,255,255,.07); }
+    .nav-mobile {
+      overflow: hidden; max-height: 0; transition: max-height .3s ease;
+      border-top: 1px solid rgba(4,150,199,.1);
+      background: rgba(7,10,18,.97); backdrop-filter: blur(20px);
+    }
+    .nav-mobile.open { max-height: 24rem; }
+    .nav-mobile-inner {
+      max-width: 80rem; margin: 0 auto; padding: .75rem 1.5rem 1rem;
+      display: flex; flex-direction: column; gap: .25rem;
+    }
+    .nav-mobile-link {
+      display: block; padding: .75rem 1rem; border-radius: 999px;
+      font-size: .875rem; font-weight: 700; color: var(--muted-fg);
+      transition: color .2s, background .2s;
+    }
+    .nav-mobile-link:hover { color: var(--primary); background: rgba(4,150,199,.07); }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    #hero {
+      position: relative; min-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding-top: 5rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(135deg, var(--bg) 0%, #020d14 50%, var(--bg) 100%);
+    }
+    .hero-glow1 {
+      position: absolute; top: 25%; left: 25%;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: rgba(4,150,199,.09); filter: blur(100px); pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute; bottom: 25%; right: 25%;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: rgba(56,189,248,.07); filter: blur(80px); pointer-events: none;
+    }
+    .bubble {
+      position: absolute; border-radius: 50%;
+      pointer-events: none; filter: blur(1px); opacity: .18;
+      animation: floatBubble linear infinite alternate;
+    }
+    @keyframes floatBubble {
+      0%   { transform: translateY(-10px) scale(1); }
+      100% { transform: translateY(10px) scale(1.05); }
+    }
+    .dot {
+      position: absolute; width: 6px; height: 6px; border-radius: 50%;
+      pointer-events: none; animation: blinkDot ease-in-out infinite alternate;
+    }
+    @keyframes blinkDot {
+      0%   { opacity: .3; transform: scale(.8); }
+      100% { opacity: .9; transform: scale(1.2); }
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      max-width: 56rem; margin: 0 auto; padding: 0 1.5rem;
+      text-align: center;
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 9vw, 5.5rem);
+      font-weight: 900; color: #fff;
+      line-height: 1.08; letter-spacing: -.03em;
+      margin-bottom: 1.25rem;
+      animation: fadeUp .7s ease-out both;
+    }
+    .hero-title .grad {
+      background: linear-gradient(135deg, #0496c7, #38bdf8, #0ea5e9);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.125rem; color: var(--muted-fg);
+      max-width: 36rem; margin: 0 auto 2.25rem;
+      animation: fadeUp .7s .15s ease-out both;
+    }
+    .hero-sub strong { color: var(--primary); font-weight: 800; }
+    .hero-btns {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
+      animation: fadeUp .7s .3s ease-out both;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(30px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .75rem 2rem; border-radius: 999px;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+      transition: opacity .2s, transform .15s, box-shadow .2s;
+      border: none;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(4,150,199,.35);
+    }
+    .btn-primary:hover { opacity: .9; box-shadow: 0 10px 28px rgba(4,150,199,.5); }
+    .btn-outline {
+      background: transparent;
+      color: var(--muted-fg);
+      border: 1.5px solid rgba(4,150,199,.35);
+    }
+    .btn-outline:hover { background: rgba(4,150,199,.09); color: var(--primary); border-color: rgba(4,150,199,.65); }
+    .hero-arrow {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(4,150,199,.5); cursor: pointer;
+      animation: bounce 1.5s ease-in-out infinite, fadeIn 1s 1.2s both;
+      transition: color .2s;
+    }
+    .hero-arrow:hover { color: var(--primary); }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+    /* ── BROWSE SECTION ─────────────────────────────────────── */
+    #browse {
+      max-width: 72rem; margin: 0 auto;
+      padding: 4rem 1.5rem 2rem;
+      position: relative; z-index: 10;
+    }
+    .section-header { margin-bottom: 2rem; }
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 900; color: #fff; letter-spacing: -.03em; margin-bottom: .4rem;
+    }
+    .section-sub { color: var(--muted-fg); font-size: .95rem; }
+    .section-rule {
+      height: 4px; width: 5rem;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px; margin-top: 1.25rem;
+    }
+
+    /* ── FILE MANAGER ───────────────────────────────────────── */
+    #file-manager {
+      border-radius: .875rem;
+      border: 1px solid rgba(255,255,255,.09);
+      overflow: hidden;
+      background: rgba(0,0,0,.4);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 64px rgba(0,0,0,.55);
+    }
+    .fm-titlebar {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .65rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.015);
+    }
+    .fm-dots { display: flex; gap: .375rem; }
+    .fm-dot { width: .7rem; height: .7rem; border-radius: 50%; }
+    .fm-dot-r { background: rgba(239,68,68,.65); }
+    .fm-dot-y { background: rgba(234,179,8,.65); }
+    .fm-dot-g { background: rgba(34,197,94,.65); }
+    .fm-breadcrumb {
+      display: flex; align-items: center; gap: .25rem;
+      font-size: .8rem; overflow: hidden; flex: 1; margin-left: .5rem;
+    }
+    .fm-bc-btn {
+      color: var(--muted-fg); transition: color .15s; white-space: nowrap;
+      max-width: 14rem; overflow: hidden; text-overflow: ellipsis;
+    }
+    .fm-bc-btn:hover { color: #fff; }
+    .fm-bc-sep { color: var(--muted-fg); opacity: .5; flex-shrink: 0; }
+    .fm-bc-current { color: #fff; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .fm-body { display: flex; min-height: 480px; }
+
+    /* tree */
+    .fm-tree {
+      width: 13.5rem; flex-shrink: 0;
+      border-right: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.006);
+      overflow-y: auto; padding: .5rem 0;
+    }
+    .fm-tree-label {
+      padding: .25rem .75rem .4rem;
+      font-size: .65rem; text-transform: uppercase;
+      letter-spacing: .12em; color: rgba(255,255,255,.28); font-weight: 700;
+    }
+    .tree-item {
+      display: flex; align-items: center; gap: .25rem;
+      padding: 5px 8px; border-radius: .375rem;
+      cursor: pointer; user-select: none;
+      transition: background .1s, color .1s;
+      color: var(--muted-fg);
+    }
+    .tree-item:hover { background: rgba(255,255,255,.05); color: #fff; }
+    .tree-item.selected { background: rgba(4,150,199,.2); color: #fff; }
+    .tree-item-label {
+      font-size: .8rem; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tree-chevron {
+      flex-shrink: 0; width: .875rem; height: .875rem;
+      transition: transform .15s;
+    }
+    .tree-chevron.open { transform: rotate(90deg); }
+    .tree-children { display: none; }
+    .tree-children.open { display: block; }
+
+    /* content */
+    .fm-content { flex: 1; overflow-y: auto; }
+    .fm-empty {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; height: 100%; gap: .75rem;
+      color: var(--muted-fg); padding: 2rem; text-align: center;
+    }
+    .fm-empty svg { opacity: .18; }
+    .fm-empty p { font-size: .875rem; }
+    .fm-back-btn {
+      display: none; align-items: center; gap: .4rem;
+      font-size: .8rem; color: var(--muted-fg);
+      padding: .5rem .75rem .25rem; transition: color .15s;
+    }
+    .fm-back-btn:hover { color: #fff; }
+    table.fm-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+    .fm-table thead tr {
+      font-size: .68rem; text-transform: uppercase; letter-spacing: .12em;
+      color: var(--muted-fg); border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .fm-table th { text-align: left; padding: .5rem .75rem; font-weight: 700; }
+    .fm-table td { padding: .5rem .75rem; }
+    .fm-table tbody tr { border-bottom: 1px solid rgba(255,255,255,.03); transition: background .1s; }
+    .fm-table tbody tr:hover { background: rgba(255,255,255,.03); }
+    .fm-table tbody tr.is-folder { cursor: pointer; }
+    .fm-table tbody tr.is-folder:hover { background: rgba(255,255,255,.05); }
+    .file-name-cell { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+    .file-name {
+      font-size: .8rem; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+      color: var(--muted-fg); font-family: monospace;
+    }
+    .file-name.is-folder { color: #fff; font-weight: 700; font-family: 'Nunito', sans-serif; }
+    .file-desc {
+      font-size: .72rem; color: rgba(255,255,255,.25);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 16rem;
+    }
+    .file-type { font-size: .72rem; color: var(--muted-fg); text-transform: uppercase; }
+    .file-actions { display: flex; align-items: center; gap: .25rem; justify-content: flex-end; white-space: nowrap; }
+    .action-btn {
+      display: inline-flex; align-items: center; gap: .25rem;
+      padding: .22rem .55rem; border-radius: .3rem;
+      font-size: .72rem; font-weight: 700; transition: background .15s;
+    }
+    .action-btn svg { flex-shrink: 0; }
+    .action-btn.yt  { color: #f87171; }
+    .action-btn.yt:hover  { background: rgba(248,113,113,.12); }
+    .action-btn.web { color: #38bdf8; }
+    .action-btn.web:hover { background: rgba(56,189,248,.1); }
+    .action-btn.dl  { color: var(--primary); }
+    .action-btn.dl:hover  { background: rgba(4,150,199,.12); }
+    .action-btn.open { color: var(--muted-fg); }
+    .action-btn.open:hover { background: rgba(255,255,255,.06); color: #fff; }
+
+    /* status bar */
+    .fm-statusbar {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: .375rem 1rem;
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(255,255,255,.015);
+    }
+    .fm-status-text { font-size: .68rem; color: var(--muted-fg); }
+    .fm-status-hint { font-size: .68rem; color: rgba(255,255,255,.2); }
+
+    /* icon colours */
+    .ic-purple { color: #c084fc; }
+    .ic-blue   { color: #60a5fa; }
+    .ic-amber  { color: #fbbf24; }
+    .ic-green  { color: #34d399; }
+    .ic-sky    { color: #38bdf8; }
+    .ic-yellow { color: #facc15; }
+    .ic-muted  { color: var(--muted-fg); }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,.05);
+      background: rgba(7,10,18,.55);
+      padding: 3rem 1.5rem;
+      margin-top: 5rem;
+    }
+    .footer-inner {
+      max-width: 80rem; margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center;
+      gap: .75rem; text-align: center;
+    }
+    .footer-brand {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: 1.1rem; font-weight: 800; color: #fff;
+    }
+    .footer-made { font-size: .875rem; color: var(--muted-fg); display: flex; align-items: center; gap: .35rem; }
+    .footer-made .heart { color: var(--primary); }
+    .footer-made strong { color: var(--primary); }
+    .footer-link {
+      display: inline-flex; align-items: center; gap: .35rem;
+      font-size: .875rem; font-weight: 700;
+      color: rgba(4,150,199,.8); transition: color .2s;
+    }
+    .footer-link:hover { color: var(--primary); }
+    .footer-copy { font-size: .75rem; color: rgba(255,255,255,.22); margin-top: .5rem; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .nav-links  { display: none; }
+      .nav-burger { display: inline-flex; }
+      .fm-tree    { width: 100%; border-right: none; }
+      .fm-body    { flex-direction: column; }
+      .col-type   { display: none; }
+      .action-btn span { display: none; }
+      .file-desc  { display: none; }
+      .hint-desktop { display: none; }
+    }
+    @media (min-width: 641px) {
+      .fm-back-btn { display: none !important; }
+      .hint-mobile  { display: none; }
+    }
+
+    /* mobile view toggling */
+    .mobile-hide { display: none; }
+    @media (max-width: 640px) {
+      .fm-tree.mobile-visible  { display: block; }
+      .fm-tree.mobile-hidden   { display: none; }
+      .fm-content.mobile-visible { display: block; }
+      .fm-content.mobile-hidden  { display: none; }
+      .fm-back-btn { display: flex; }
+    }
+    @media (min-width: 641px) {
+      .fm-tree    { display: block !important; }
+      .fm-content { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─────────────────────────────────────────────────────── -->
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <svg width="28" height="28" viewBox="0 0 30 30" fill="none" style="filter:drop-shadow(0 0 8px rgba(4,150,199,.9))">
+        <path d="M15 2L17.8 10.7H27L19.6 16.1L22.4 24.8L15 19.4L7.6 24.8L10.4 16.1L3 10.7H12.2L15 2Z"
+          fill="url(#sg)" stroke="rgba(56,189,248,.4)" stroke-width="0.5"/>
+        <defs>
+          <linearGradient id="sg" x1="3" y1="2" x2="27" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#0496c7"/><stop offset="100%" stop-color="#0369a1"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      FAXCO
+    </a>
+    <nav class="nav-links">
+      <a class="nav-link" href="#project-files">Project Files</a>
+      <a class="nav-link" href="#presets">Presets</a>
+      <a class="nav-link" href="#overlays">Overlays</a>
+      <a class="nav-link" href="#sfx">SFX</a>
+      <a class="nav-link" href="#website-lists">Websites</a>
+    </nav>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <svg id="burger-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="burger-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="nav-mobile" id="mobile-menu">
+    <div class="nav-mobile-inner">
+      <a class="nav-mobile-link" href="#project-files">Project Files</a>
+      <a class="nav-mobile-link" href="#presets">Presets</a>
+      <a class="nav-mobile-link" href="#overlays">Overlays</a>
+      <a class="nav-mobile-link" href="#sfx">SFX</a>
+      <a class="nav-mobile-link" href="#website-lists">Websites</a>
+    </div>
+  </div>
+</header>
+
+<!-- ─── HERO ───────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+  <!-- animated bubbles -->
+  <div class="bubble" style="width:220px;height:220px;top:10%;left:5%;background:radial-gradient(circle,#38bdf8,#0496c7);animation-duration:6s;animation-delay:0s"></div>
+  <div class="bubble" style="width:140px;height:140px;top:60%;left:3%;background:radial-gradient(circle,#0369a1,#0c4a6e);animation-duration:7.5s;animation-delay:.3s"></div>
+  <div class="bubble" style="width:90px;height:90px;top:20%;left:70%;background:radial-gradient(circle,#7dd3fc,#38bdf8);animation-duration:6.8s;animation-delay:.8s"></div>
+  <div class="bubble" style="width:180px;height:180px;top:70%;left:75%;background:radial-gradient(circle,#0496c7,#0369a1);animation-duration:8s;animation-delay:2s"></div>
+  <div class="bubble" style="width:60px;height:60px;top:45%;left:50%;background:radial-gradient(circle,#bae6fd,#7dd3fc);animation-duration:7s;animation-delay:1s"></div>
+  <div class="bubble" style="width:110px;height:110px;top:5%;left:85%;background:radial-gradient(circle,#0ea5e9,#0496c7);animation-duration:8.5s;animation-delay:2.5s"></div>
+  <div class="bubble" style="width:50px;height:50px;top:80%;left:40%;background:radial-gradient(circle,#38bdf8,#0284c7);animation-duration:6.5s;animation-delay:.5s"></div>
+  <!-- animated dots -->
+  <div class="dot" style="top:22%;left:14%;background:#38bdf8;animation-duration:2s;animation-delay:0s"></div>
+  <div class="dot" style="top:29%;left:23%;background:#7dd3fc;animation-duration:2.3s;animation-delay:.2s"></div>
+  <div class="dot" style="top:36%;left:32%;background:#38bdf8;animation-duration:2.6s;animation-delay:.4s"></div>
+  <div class="dot" style="top:43%;left:41%;background:#7dd3fc;animation-duration:1.8s;animation-delay:.6s"></div>
+  <div class="dot" style="top:50%;left:77%;background:#38bdf8;animation-duration:2.1s;animation-delay:.8s"></div>
+  <div class="dot" style="top:57%;left:86%;background:#7dd3fc;animation-duration:2.4s;animation-delay:1s"></div>
+  <div class="dot" style="top:64%;left:59%;background:#38bdf8;animation-duration:2.7s;animation-delay:1.2s"></div>
+  <div class="dot" style="top:71%;left:68%;background:#7dd3fc;animation-duration:2s;animation-delay:1.4s"></div>
+  <div class="dot" style="top:15%;left:50%;background:#38bdf8;animation-duration:2.3s;animation-delay:1.6s"></div>
+  <div class="dot" style="top:78%;left:14%;background:#7dd3fc;animation-duration:1.9s;animation-delay:1.8s"></div>
+  <div class="dot" style="top:85%;left:23%;background:#38bdf8;animation-duration:2.5s;animation-delay:2s"></div>
+  <div class="dot" style="top:18%;left:95%;background:#7dd3fc;animation-duration:2.2s;animation-delay:2.2s"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+      Free resources<br>
+      <span class="grad">for creators.</span>
+    </h1>
+    <p class="hero-sub">
+      After Effects project files, presets, overlays, SFX, and website lists — all by <strong>FAXCO</strong>.
+    </p>
+    <div class="hero-btns">
+      <button class="btn btn-primary" onclick="scrollTo('project-files')">Explore Project Files</button>
+      <button class="btn btn-outline" onclick="scrollTo('file-manager')">Browse All Files</button>
+    </div>
+  </div>
+  <div class="hero-arrow" onclick="scrollTo('browse')">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- ─── BROWSE SECTION ──────────────────────────────────────────────── -->
+<div id="browse">
+  <div class="section-header">
+    <h2 class="section-title">Browse Resources</h2>
+    <p class="section-sub">Click a folder to expand it. Double-click a folder in the right pane to open it.</p>
+    <div class="section-rule"></div>
+  </div>
+
+  <!-- FILE MANAGER -->
+  <div id="file-manager">
+    <!-- title bar -->
+    <div class="fm-titlebar">
+      <div class="fm-dots">
+        <div class="fm-dot fm-dot-r"></div>
+        <div class="fm-dot fm-dot-y"></div>
+        <div class="fm-dot fm-dot-g"></div>
+      </div>
+      <div class="fm-breadcrumb" id="breadcrumb">
+        <button class="fm-bc-btn" onclick="navigateTo(null)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- body -->
+    <div class="fm-body">
+      <!-- tree panel -->
+      <div class="fm-tree mobile-visible" id="tree-panel">
+        <div class="fm-tree-label">Faxco77assets</div>
+        <div id="tree-root"></div>
+      </div>
+
+      <!-- content panel -->
+      <div class="fm-content mobile-hidden" id="content-panel">
+        <button class="fm-back-btn" id="back-btn" onclick="mobileBack()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Folders
+        </button>
+        <div id="content-inner"></div>
+      </div>
+    </div>
+
+    <!-- status bar -->
+    <div class="fm-statusbar">
+      <span class="fm-status-text" id="status-text">5 folders</span>
+      <span class="fm-status-hint hint-desktop">Double-click a folder to open it</span>
+      <span class="fm-status-hint hint-mobile">Tap a folder to open it</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FOOTER ──────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg width="22" height="22" viewBox="0 0 30 30" fill="none" style="filter:drop-shadow(0 0 6px rgba(4,150,199,.8))">
+        <path d="M15 2L17.8 10.7H27L19.6 16.1L22.4 24.8L15 19.4L7.6 24.8L10.4 16.1L3 10.7H12.2L15 2Z" fill="url(#fsg)"/>
+        <defs>
+          <linearGradient id="fsg" x1="3" y1="2" x2="27" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#0496c7"/><stop offset="100%" stop-color="#0369a1"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      Faxco77assets
+    </div>
+    <p class="footer-made">
+      Made with <span class="heart">♥</span> by <strong>Scarlet Ryu</strong>
+    </p>
+    <a class="footer-link" href="https://linktr.ee/Faxco77" target="_blank" rel="noopener noreferrer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      Connect with me
+    </a>
+    <p class="footer-copy" id="copy-year">&copy; 2025 Faxco77assets. All items are completely free to use.</p>
+  </div>
+</footer>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const fileTree = [
+  {
+    id: "project-files", name: "Project Files (AE 2020)", type: "folder",
+    children: [
+      { id:"pf-1", name:"Waguri & Rintaro🤍 - Paro x Maand [Hindi Amv/Edit]!✨", type:"file", fileExt:"rar",
+        downloadUrl:"https://drive.google.com/drive/folders/14ro6Qv2ryxZAMbsy1ldqiiQJWLIIp5Qm?usp=sharing",
+        description:"Waguri & Rintaro - Paro x Maand AMV/Edit.", youtubeUrl:"https://youtu.be/0lNScMqbs-8" },
+      { id:"pf-2", name:"Utahime & Gojo🥰 - Whiskey & Wine!🎵 @XenozEdit Remake [Amv/Edit]!(+Project File)", type:"file", fileExt:"rar",
+        downloadUrl:"https://drive.google.com/file/d/10bL3Q1IpFLLJpZvytSR3DWd56luw7SB0/view",
+        description:"Gojo & Utahime - Wishkey & Wine 4K AMV/Edit.", youtubeUrl:"https://youtu.be/mpRsOq2WckM?si=nxE0wUkWdbJoIQ8S" },
+      { id:"pf-3", name:"Ain't Ready💢 - Maki Vs Zenin Clan🔥 | Flow Badass [Amv/Edit]! 4k (+Free Project File)💫", type:"file", fileExt:"rar",
+        downloadUrl:"#", description:"Maki AMV Flow Style Edit 4K!", youtubeUrl:"https://youtu.be/suyFhct3Zck" },
+      { id:"pf-4", name:"Sung Jin Woo☠️ VS Beru THE ANT KING👑 - Slava Funk 2.0 [Amv/Edit](+Project File)", type:"file", fileExt:"rar",
+        downloadUrl:"https://drive.google.com/file/d/1OcgZwIRSo1OzwyTZ_hugN21pWrTMpS-S/view?usp=drive_link",
+        description:"Sung Chin Woo vs The Ant King Beru 4K AMV/Edit!", youtubeUrl:"https://youtu.be/FtdJw0x-rQ0?si=k7MEW5XVEMY-V9aH" },
+    ]
+  },
+  {
+    id: "presets", name: "Presets", type: "folder",
+    children: [
+      { id:"cat-position-shake", name:"Position Shake", type:"folder", children:[
+        { id:"ps-1", name:"PositionShake", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/1teZB7ABf6jwf8NDiYq-L8d44o1EjjzLW?usp=sharing" }]},
+      { id:"cat-shake", name:"3D Text", type:"folder", children:[
+        { id:"sh-1", name:"3D Text", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/1dgCXK-5pRNoDlOJSjb5bveUtaNZX_E4H?usp=sharing" }]},
+      { id:"cat-audio", name:"Audio Effects", type:"folder", children:[
+        { id:"au-1", name:"Audio Effects", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/1aqGO4TvGBsMk9HnzdSvzYQDtEekFrAAA?usp=sharing" }]},
+      { id:"cat-cc", name:"CC", type:"folder", children:[
+        { id:"cc-1", name:"CCs", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/1FcZKTJfgHb_NrK4LqDdsWRqoFrrY7Tp9?usp=sharing" }]},
+      { id:"cat-random", name:"Random Effects", type:"folder", children:[
+        { id:"re-1", name:"Random Effects", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/1w4efWETOEKHQX_US0lbeac6kd72zJd9D?usp=sharing" },
+        { id:"re-2", name:"Other Effects", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/1P6VL-TLwUwkiYihOzH7JGv9v18T7ZOor?usp=sharing" }]},
+      { id:"cat-turbs", name:"Turbs", type:"folder", children:[
+        { id:"tb-1", name:"Turbulent Displace", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/13-mur6o0Ibk1H6ochDxBB-GZDrmyu0Xr?usp=sharing" }]},
+      { id:"cat-form", name:"Others", type:"folder", children:[
+        { id:"fo-1", name:"Faxco One Framers", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/1Hjjf-txI4Yjd1bVTl2HzqNRfrm9v4Ji_?usp=sharing" },
+        { id:"fo-2", name:"Twitches", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/11S8SDQoGpS8w6GfuMHSCUqiDl1_cBEoZ?usp=sharing" },
+        { id:"fo-3", name:"Shakes", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/1UjPaziIEEB4yRz_oBn0FfwtkFXJICKQq?usp=sharing" },
+        { id:"fo-4", name:"Text", type:"file", fileExt:"gdrive", downloadUrl:"https://drive.google.com/drive/folders/1apwWH5ka9FOaZ2MOiCZgArfb0NtD81ip?usp=sharing" }]},
+    ]
+  },
+  {
+    id: "overlays", name: "Overlays", type: "folder",
+    children: [
+      { id:"ov-1", name:"Main Overlays", type:"file", fileExt:"rar", downloadUrl:"https://drive.google.com/file/d/1Ue8ZMa7KK5gL_fiMnOv9B3_2ZoTtp6J5/view?usp=sharing" },
+      { id:"ov-2", name:"Other Assets", type:"file", fileExt:"rar", downloadUrl:"https://drive.google.com/drive/folders/1PCXre1pMKMhtS3ktx03V39JgXlm-7SSX" },
+    ]
+  },
+  {
+    id: "sfx", name: "SFX", type: "folder",
+    children: [
+      { id:"sfx-buildup", name:"Build Up", type:"folder", children:[
+        { id:"bu-1", name:"BuildUp", type:"file", fileExt:"mp3", downloadUrl:"https://drive.google.com/drive/folders/14N2RegS-QNRyMFbu3BfodTQ5iEVsGaM2?usp=sharing" }]},
+      { id:"sfx-wooshes", name:"Wooshes", type:"folder", children:[
+        { id:"wo-1", name:"Woosh", type:"file", fileExt:"mp3", downloadUrl:"https://drive.google.com/drive/folders/1EYdWKgKAOSFXH1WRCMX9SLuft24w4n3B?usp=sharing" }]},
+      { id:"sfx-impact", name:"Impact", type:"folder", children:[
+        { id:"im-1", name:"Impact", type:"file", fileExt:"mp3", downloadUrl:"#" }]},
+      { id:"sfx-other", name:"Other SFX", type:"folder", children:[
+        { id:"ot-1", name:"Camera", type:"file", fileExt:"mp3", downloadUrl:"https://drive.google.com/drive/folders/1Eyb9ElprA6V_7NBTAlY_uLDnzMWexWVM" },
+        { id:"ot-2", name:"Cinematic", type:"file", fileExt:"mp3", downloadUrl:"https://drive.google.com/drive/folders/1E3TArYrYDkJW5Owj32nHsJdUEua5O8Oh?usp=sharing" },
+        { id:"ot-3", name:"SFX Pack", type:"file", fileExt:"mp3", downloadUrl:"https://drive.google.com/file/d/1N_9Qe5TPCR3jb4D2ZMFWwX3JxAI2jCUT/view?usp=sharing" }]},
+    ]
+  },
+  {
+    id: "website-lists", name: "Website Lists", type: "folder",
+    children: [
+      { id:"wl-1", name:"VocalRemover", type:"file", fileExt:"link", websiteUrl:"https://vocalremover.org/" },
+      { id:"wl-2", name:"Netra Discord Server", type:"file", fileExt:"link", websiteUrl:"https://discord.gg/xKUFKnntGh" },
+      { id:"wl-3", name:"Fonts", type:"file", fileExt:"link", websiteUrl:"https://www.dafont.com/" },
+    ]
+  },
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let selectedId   = null;
+let expandedIds  = new Set();
+let mobileView   = "tree"; // "tree" | "content"
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function findById(nodes, id) {
+  for (const n of nodes) {
+    if (n.id === id) return n;
+    if (n.children) { const f = findById(n.children, id); if (f) return f; }
+  }
+  return null;
+}
+function pathToNode(nodes, targetId, path=[]) {
+  for (const n of nodes) {
+    const np = [...path, n];
+    if (n.id === targetId) return np;
+    if (n.children) { const f = pathToNode(n.children, targetId, np); if (f) return f; }
+  }
+  return null;
+}
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ─── ICONS (inline SVG strings) ──────────────────────────────────────────────
+const ICONS = {
+  chevron: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+  folder: (cls) => `<svg class="${cls}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>`,
+  folderOpen: (cls) => `<svg class="${cls}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/><polyline points="1 11 1 19 23 19 23 11"/></svg>`,
+  file: (cls) => `<svg class="${cls}" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>`,
+  fileVideo: `<svg class="ic-purple" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>`,
+  fileAudio: `<svg class="ic-amber" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>`,
+  fileCode: `<svg class="ic-blue" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>`,
+  download: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
+  youtube:  `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58a2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>`,
+  extLink:  `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`,
+  bigFolder: `<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>`,
+  bigFile:   `<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>`,
+};
+
+function folderColorClass(name) {
+  const map = {
+    "Project Files (AE 2020)":"ic-purple","Presets":"ic-blue",
+    "Overlays":"ic-green","SFX":"ic-amber","Website Lists":"ic-sky",
+  };
+  return map[name] ?? "ic-yellow";
+}
+function fileIcon(node) {
+  const ext = (node.fileExt||"").toLowerCase();
+  if (ext==="aep") return ICONS.fileVideo;
+  if (ext==="ffx") return ICONS.fileCode;
+  if (ext==="mp3"||ext==="wav") return ICONS.fileAudio;
+  return ICONS.file("ic-muted");
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function renderTree() {
+  const root = document.getElementById("tree-root");
+  root.innerHTML = buildTreeHTML(fileTree, 0);
+  attachTreeEvents();
+}
+
+function buildTreeHTML(nodes, depth) {
+  return nodes.map(n => {
+    if (n.type !== "folder") return "";
+    const isExpanded = expandedIds.has(n.id);
+    const isSelected = selectedId === n.id;
+    const paddingLeft = depth * 14 + 8;
+    const cls = folderColorClass(n.name);
+    return `
+      <div class="tree-item${isSelected?" selected":""}" data-id="${n.id}" style="padding-left:${paddingLeft}px">
+        <svg class="tree-chevron${isExpanded?" open":""}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        ${isExpanded ? ICONS.folderOpen(cls) : ICONS.folder(cls)}
+        <span class="tree-item-label">${escHtml(n.name)}</span>
+      </div>
+      <div class="tree-children${isExpanded?" open":""}" data-parent="${n.id}">
+        ${n.children ? buildTreeHTML(n.children, depth+1) : ""}
+      </div>`;
+  }).join("");
+}
+
+function attachTreeEvents() {
+  document.querySelectorAll(".tree-item").forEach(el => {
+    el.addEventListener("click", () => {
+      const id = el.dataset.id;
+      if (expandedIds.has(id)) expandedIds.delete(id);
+      else expandedIds.add(id);
+      selectedId = id;
+      mobileView = "content";
+      renderAll();
+    });
+  });
+}
+
+function renderContent() {
+  const panel = document.getElementById("content-inner");
+  const node = selectedId ? findById(fileTree, selectedId) : null;
+  if (!node) {
+    panel.innerHTML = `<div class="fm-empty">${ICONS.bigFolder}<p>Select a folder to browse files</p></div>`;
+    updateStatus(null);
+    return;
+  }
+  const items = node.children ?? [];
+  if (!items.length) {
+    panel.innerHTML = `<div class="fm-empty">${ICONS.bigFile}<p>This folder is empty</p></div>`;
+    updateStatus(node);
+    return;
+  }
+  const rows = items.map(item => {
+    const isFolder = item.type === "folder";
+    const cls = isFolder ? folderColorClass(item.name) : "";
+    const icon = isFolder ? ICONS.folder(cls) : fileIcon(item);
+    const nameClass = isFolder ? "file-name is-folder" : "file-name";
+    const typeLabel = isFolder ? "Folder" : (item.fileExt ?? "File");
+    const desc = (!isFolder && item.description) ? `<span class="file-desc">— ${escHtml(item.description)}</span>` : "";
+
+    let actions = "";
+    if (item.youtubeUrl)
+      actions += `<a class="action-btn yt" href="${item.youtubeUrl}" target="_blank" rel="noopener noreferrer">${ICONS.youtube}<span>Preview</span></a>`;
+    if (item.websiteUrl)
+      actions += `<a class="action-btn web" href="${item.websiteUrl}" target="_blank" rel="noopener noreferrer">${ICONS.extLink}<span>Visit</span></a>`;
+    if (item.downloadUrl && !isFolder)
+      actions += `<a class="action-btn dl" href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer">${ICONS.download}<span>Download</span></a>`;
+    if (isFolder)
+      actions += `<button class="action-btn open" data-open="${item.id}">${ICONS.chevron}<span>Open</span></button>`;
+
+    return `<tr class="${isFolder?"is-folder":""}" ${isFolder?`data-dblopen="${item.id}"`:""}>
+      <td><div class="file-name-cell">${icon}<span class="${nameClass}">${escHtml(item.name)}</span>${desc}</div></td>
+      <td class="col-type"><span class="file-type">${typeLabel}</span></td>
+      <td><div class="file-actions">${actions}</div></td>
+    </tr>`;
+  }).join("");
+
+  panel.innerHTML = `<table class="fm-table">
+    <thead><tr><th>Name</th><th class="col-type">Type</th><th></th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+
+  // attach open-folder events
+  panel.querySelectorAll("tr.is-folder").forEach(row => {
+    let clicks = 0, timer;
+    row.addEventListener("click", () => {
+      clicks++;
+      if (clicks === 1) {
+        timer = setTimeout(() => { clicks = 0; }, 400);
+      } else {
+        clearTimeout(timer); clicks = 0;
+        openFolder(row.dataset.dblopen);
+      }
+    });
+  });
+  panel.querySelectorAll("[data-open]").forEach(btn => {
+    btn.addEventListener("click", e => { e.stopPropagation(); openFolder(btn.dataset.open); });
+  });
+
+  updateStatus(node);
+}
+
+function renderBreadcrumb() {
+  const bc = document.getElementById("breadcrumb");
+  const path = selectedId ? (pathToNode(fileTree, selectedId) ?? []) : [];
+  let html = `<button class="fm-bc-btn" onclick="navigateTo(null)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+  </button>`;
+  path.forEach((n, i) => {
+    html += `<span class="fm-bc-sep">›</span>`;
+    if (i === path.length - 1) {
+      html += `<span class="fm-bc-current">${escHtml(n.name)}</span>`;
+    } else {
+      html += `<button class="fm-bc-btn" onclick="navigateTo('${n.id}')">${escHtml(n.name)}</button>`;
+    }
+  });
+  bc.innerHTML = html;
+}
+
+function updateMobileVisibility() {
+  const tree = document.getElementById("tree-panel");
+  const content = document.getElementById("content-panel");
+  const backBtn = document.getElementById("back-btn");
+  if (window.innerWidth <= 640) {
+    if (mobileView === "tree") {
+      tree.classList.add("mobile-visible"); tree.classList.remove("mobile-hidden");
+      content.classList.add("mobile-hidden"); content.classList.remove("mobile-visible");
+    } else {
+      content.classList.add("mobile-visible"); content.classList.remove("mobile-hidden");
+      tree.classList.add("mobile-hidden"); tree.classList.remove("mobile-visible");
+    }
+    backBtn.style.display = mobileView === "content" ? "flex" : "none";
+  } else {
+    tree.classList.remove("mobile-hidden","mobile-visible");
+    content.classList.remove("mobile-hidden","mobile-visible");
+    backBtn.style.display = "none";
+  }
+}
+
+function updateStatus(node) {
+  const el = document.getElementById("status-text");
+  if (!node) { el.textContent = `${fileTree.length} folders`; return; }
+  const count = node.children?.length ?? 0;
+  el.textContent = `${count} item${count !== 1 ? "s" : ""}`;
+}
+
+function renderAll() {
+  renderTree();
+  renderContent();
+  renderBreadcrumb();
+  updateMobileVisibility();
+}
+
+// ─── ACTIONS ─────────────────────────────────────────────────────────────────
+function openFolder(id) {
+  selectedId = id;
+  mobileView = "content";
+  expandedIds.add(id);
+  const path = pathToNode(fileTree, id);
+  if (path) path.forEach(n => expandedIds.add(n.id));
+  renderAll();
+}
+
+function navigateTo(id) {
+  selectedId = id;
+  if (!id) mobileView = "tree";
+  renderAll();
+}
+
+function mobileBack() {
+  mobileView = "tree";
+  updateMobileVisibility();
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+// ─── NAVBAR SCROLL ───────────────────────────────────────────────────────────
+window.addEventListener("scroll", () => {
+  document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 20);
+});
+
+// ─── MOBILE MENU ─────────────────────────────────────────────────────────────
+document.getElementById("burger").addEventListener("click", () => {
+  const menu = document.getElementById("mobile-menu");
+  const isOpen = menu.classList.toggle("open");
+  document.getElementById("burger-open").style.display = isOpen ? "none" : "";
+  document.getElementById("burger-close").style.display = isOpen ? "" : "none";
+});
+document.querySelectorAll(".nav-mobile-link").forEach(a => {
+  a.addEventListener("click", () => {
+    document.getElementById("mobile-menu").classList.remove("open");
+    document.getElementById("burger-open").style.display = "";
+    document.getElementById("burger-close").style.display = "none";
+  });
+});
+
+// ─── HASH NAVIGATION ─────────────────────────────────────────────────────────
+function openFromHash() {
+  const hash = window.location.hash.slice(1);
+  if (!hash) return;
+  const node = findById(fileTree, hash);
+  if (node && node.type === "folder") {
+    openFolder(hash);
+    setTimeout(() => document.getElementById("file-manager")?.scrollIntoView({ behavior:"smooth", block:"start" }), 80);
+  }
+}
+window.addEventListener("hashchange", openFromHash);
+
+// ─── COPYRIGHT YEAR ──────────────────────────────────────────────────────────
+document.getElementById("copy-year").textContent =
+  `© ${new Date().getFullYear()} Faxco77assets. All items are completely free to use. Feel free to use Faxco's Wife DMs to save the links,`;
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+renderAll();
+openFromHash();
+window.addEventListener("resize", updateMobileVisibility);
+</script>
+</body>
+</html>

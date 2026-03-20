@@ -370,9 +370,10 @@
       display: flex; align-items: center; gap: .5rem;
       font-size: 1.1rem; font-weight: 800; color: #fff;
     }
-    .footer-made { font-size: .875rem; color: var(--muted-fg); display: flex; align-items: center; gap: .35rem; }
+    .footer-made { font-size: .875rem; color: var(--muted-fg); display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; justify-content: center; }
     .footer-made .heart { color: var(--primary); }
-    .footer-made strong { color: var(--primary); }
+    .footer-made a { color: var(--primary); font-weight: 800; text-decoration: none; transition: opacity .2s; }
+    .footer-made a:hover { opacity: .75; }
     .footer-link {
       display: inline-flex; align-items: center; gap: .35rem;
       font-size: .875rem; font-weight: 700;
@@ -563,13 +564,14 @@
       Faxco77assets
     </div>
     <p class="footer-made">
-      Made with <span class="heart">♥</span> by <strong>Scarlet Ryu</strong>
+      Made with <span class="heart">♥</span> by
+      <a href="https://discord.com/users/931767223478001684" target="_blank" rel="noopener noreferrer">Scarlet Ryu</a>
     </p>
     <a class="footer-link" href="https://linktr.ee/Faxco77" target="_blank" rel="noopener noreferrer">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
       Connect with me
     </a>
-    <p class="footer-copy" id="copy-year">&copy; 2025 Faxco77assets. All items are completely free to use.</p>
+    <p class="footer-copy" id="copy-year"></p>
   </div>
 </footer>
 
@@ -918,8 +920,8 @@ function openFromHash() {
 window.addEventListener("hashchange", openFromHash);
 
 // ─── COPYRIGHT YEAR ──────────────────────────────────────────────────────────
-document.getElementById("copy-year").textContent =
-  `© ${new Date().getFullYear()} Faxco77assets. All items are completely free to use. Feel free to use Faxco's Wife DMs to save the links,`;
+document.getElementById("copy-year").innerHTML =
+  `&copy; ${new Date().getFullYear()} Faxco77assets. All items are completely free to use. Feel free to use <a href="https://discord.com/users/1070391079309934692" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:700;text-decoration:none;">Faxco's Wife</a> DMs to save the links.`;
 
 // ─── INIT ────────────────────────────────────────────────────────────────────
 renderAll();

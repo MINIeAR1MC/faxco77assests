@@ -319,21 +319,25 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 16rem;
     }
     .file-type { font-size: .72rem; color: var(--muted-fg); text-transform: uppercase; }
-    .file-actions { display: flex; align-items: center; gap: .25rem; justify-content: flex-end; white-space: nowrap; }
+    .file-actions { display: flex; align-items: center; gap: .35rem; justify-content: flex-end; flex-wrap: wrap; }
     .action-btn {
-      display: inline-flex; align-items: center; gap: .25rem;
-      padding: .22rem .55rem; border-radius: .3rem;
-      font-size: .72rem; font-weight: 700; transition: background .15s;
+      display: inline-flex; align-items: center; gap: .3rem;
+      padding: .35rem .75rem; border-radius: .45rem;
+      font-size: .74rem; font-weight: 700;
+      border: 1px solid transparent; white-space: nowrap;
+      touch-action: manipulation; cursor: pointer;
+      transition: background .18s, border-color .18s, transform .1s, opacity .18s;
     }
     .action-btn svg { flex-shrink: 0; }
-    .action-btn.yt  { color: #f87171; }
-    .action-btn.yt:hover  { background: rgba(248,113,113,.12); }
-    .action-btn.web { color: #38bdf8; }
-    .action-btn.web:hover { background: rgba(56,189,248,.1); }
-    .action-btn.dl  { color: var(--primary); }
-    .action-btn.dl:hover  { background: rgba(4,150,199,.12); }
-    .action-btn.open { color: var(--muted-fg); }
-    .action-btn.open:hover { background: rgba(255,255,255,.06); color: #fff; }
+    .action-btn:active { transform: scale(.93); opacity: .8; }
+    .action-btn.yt  { color: #f87171; background: rgba(248,113,113,.1); border-color: rgba(248,113,113,.2); }
+    .action-btn.yt:hover  { background: rgba(248,113,113,.2); border-color: rgba(248,113,113,.35); }
+    .action-btn.web { color: #38bdf8; background: rgba(56,189,248,.1); border-color: rgba(56,189,248,.2); }
+    .action-btn.web:hover { background: rgba(56,189,248,.2); border-color: rgba(56,189,248,.35); }
+    .action-btn.dl  { color: var(--primary); background: rgba(4,150,199,.1); border-color: rgba(4,150,199,.2); }
+    .action-btn.dl:hover  { background: rgba(4,150,199,.2); border-color: rgba(4,150,199,.35); }
+    .action-btn.open { color: #94a3b8; background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); }
+    .action-btn.open:hover { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.2); }
 
     /* status bar */
     .fm-statusbar {
@@ -353,6 +357,62 @@
     .ic-sky    { color: #38bdf8; }
     .ic-yellow { color: #facc15; }
     .ic-muted  { color: var(--muted-fg); }
+
+    /* ── PROJECT FILES SECTION ─────────────────────────────── */
+    #project-files-section {
+      padding: 5rem 0 3rem;
+      position: relative; z-index: 10;
+    }
+    .pf-inner {
+      max-width: 72rem; margin: 0 auto; padding: 0 1.5rem;
+    }
+    .pf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .pf-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: .875rem;
+      padding: 1.25rem;
+      display: flex; flex-direction: column; gap: .75rem;
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .pf-card:hover {
+      border-color: rgba(4,150,199,.35);
+      background: rgba(4,150,199,.06);
+      transform: translateY(-2px);
+    }
+    .pf-card-ext {
+      display: inline-flex; align-items: center; gap: .3rem;
+      font-size: .65rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: .1em; color: rgba(192,132,252,.9);
+      background: rgba(192,132,252,.1); padding: .2rem .5rem;
+      border-radius: .3rem; width: fit-content;
+    }
+    .pf-card-title {
+      font-size: .85rem; font-weight: 700; color: #fff;
+      line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pf-card-desc {
+      font-size: .78rem; color: var(--muted-fg); line-height: 1.5; flex: 1;
+    }
+    .pf-card-actions {
+      display: flex; gap: .5rem; flex-wrap: wrap;
+    }
+    .pf-btn {
+      display: inline-flex; align-items: center; gap: .35rem;
+      padding: .4rem .85rem; border-radius: .4rem;
+      font-size: .78rem; font-weight: 700; text-decoration: none;
+      transition: opacity .15s, background .15s;
+    }
+    .pf-btn:hover { opacity: .8; }
+    .pf-btn-yt  { background: rgba(248,113,113,.15); color: #f87171; }
+    .pf-btn-dl  { background: rgba(4,150,199,.15);   color: var(--primary); }
 
     /* ── FOOTER ─────────────────────────────────────────────── */
     footer {
@@ -389,9 +449,15 @@
       .fm-tree    { width: 100%; border-right: none; }
       .fm-body    { flex-direction: column; }
       .col-type   { display: none; }
-      .action-btn span { display: none; }
       .file-desc  { display: none; }
       .hint-desktop { display: none; }
+      .action-btn {
+        padding: .42rem .7rem;
+        min-height: 2.2rem;
+        font-size: .76rem;
+      }
+      .file-actions { gap: .3rem; }
+      .fm-table td { padding: .55rem .5rem; }
     }
     @media (min-width: 641px) {
       .fm-back-btn { display: none !important; }
@@ -431,7 +497,7 @@
       FAXCO
     </a>
     <nav class="nav-links">
-      <a class="nav-link" href="#project-files">Project Files</a>
+      <a class="nav-link" href="#project-files-section">Project Files</a>
       <a class="nav-link" href="#presets">Presets</a>
       <a class="nav-link" href="#overlays">Overlays</a>
       <a class="nav-link" href="#sfx">SFX</a>
@@ -444,7 +510,7 @@
   </div>
   <div class="nav-mobile" id="mobile-menu">
     <div class="nav-mobile-inner">
-      <a class="nav-mobile-link" href="#project-files">Project Files</a>
+      <a class="nav-mobile-link" href="#project-files-section">Project Files</a>
       <a class="nav-mobile-link" href="#presets">Presets</a>
       <a class="nav-mobile-link" href="#overlays">Overlays</a>
       <a class="nav-mobile-link" href="#sfx">SFX</a>
@@ -489,19 +555,109 @@
       After Effects project files, presets, overlays, SFX, and website lists — all by <strong>FAXCO</strong>.
     </p>
     <div class="hero-btns">
-      <button class="btn btn-primary" onclick="scrollTo('project-files')">Explore Project Files</button>
-      <button class="btn btn-outline" onclick="scrollTo('file-manager')">Browse All Files</button>
+      <a class="btn btn-primary" href="#project-files-section">Explore Project Files</a>
+      <a class="btn btn-outline" href="#browse">Browse All Files</a>
     </div>
   </div>
-  <div class="hero-arrow" onclick="scrollTo('browse')">
+  <a class="hero-arrow" href="#browse">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </a>
+</section>
+
+<!-- ─── PROJECT FILES SECTION ──────────────────────────────────────── -->
+<section id="project-files-section">
+  <div class="pf-inner">
+    <div class="section-header">
+      <h2 class="section-title">Faxco Project Files</h2>
+      <p class="section-sub">After Effects 2020 project files — free to download and use.</p>
+      <div class="section-rule"></div>
+    </div>
+    <div class="pf-grid">
+
+      <div class="pf-card">
+        <span class="pf-card-ext">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+          RAR
+        </span>
+        <div class="pf-card-title">Waguri &amp; Rintaro🤍 - Paro x Maand [Hindi Amv/Edit]!✨</div>
+        <div class="pf-card-desc">Waguri &amp; Rintaro - Paro x Maand AMV/Edit.</div>
+        <div class="pf-card-actions">
+          <a class="pf-btn pf-btn-yt" href="https://youtu.be/0lNScMqbs-8" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58a2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            Preview
+          </a>
+          <a class="pf-btn pf-btn-dl" href="https://drive.google.com/drive/folders/14ro6Qv2ryxZAMbsy1ldqiiQJWLIIp5Qm?usp=sharing" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </a>
+        </div>
+      </div>
+
+      <div class="pf-card">
+        <span class="pf-card-ext">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+          RAR
+        </span>
+        <div class="pf-card-title">Utahime &amp; Gojo🥰 - Whiskey &amp; Wine!🎵 @XenozEdit Remake [Amv/Edit]!(+Project File)</div>
+        <div class="pf-card-desc">Gojo &amp; Utahime - Wishkey &amp; Wine 4K AMV/Edit.</div>
+        <div class="pf-card-actions">
+          <a class="pf-btn pf-btn-yt" href="https://youtu.be/mpRsOq2WckM?si=nxE0wUkWdbJoIQ8S" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58a2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            Preview
+          </a>
+          <a class="pf-btn pf-btn-dl" href="https://drive.google.com/file/d/10bL3Q1IpFLLJpZvytSR3DWd56luw7SB0/view" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </a>
+        </div>
+      </div>
+
+      <div class="pf-card">
+        <span class="pf-card-ext">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+          RAR
+        </span>
+        <div class="pf-card-title">Ain't Ready💢 - Maki Vs Zenin Clan🔥 | Flow Badass [Amv/Edit]! 4k (+Free Project File)💫</div>
+        <div class="pf-card-desc">Maki AMV Flow Style Edit 4K!</div>
+        <div class="pf-card-actions">
+          <a class="pf-btn pf-btn-yt" href="https://youtu.be/suyFhct3Zck" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58a2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            Preview
+          </a>
+          <a class="pf-btn pf-btn-dl" href="https://drive.google.com/drive/folders/1oBsIJmR4YHzOru0S6HQeMANqE9bCnseU?usp=sharing" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </a>
+        </div>
+      </div>
+
+      <div class="pf-card">
+        <span class="pf-card-ext">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+          RAR
+        </span>
+        <div class="pf-card-title">Sung Jin Woo☠️ VS Beru THE ANT KING👑 - Slava Funk 2.0 [Amv/Edit](+Project File)</div>
+        <div class="pf-card-desc">Sung Chin Woo vs The Ant King Beru 4K AMV/Edit!</div>
+        <div class="pf-card-actions">
+          <a class="pf-btn pf-btn-yt" href="https://youtu.be/FtdJw0x-rQ0?si=k7MEW5XVEMY-V9aH" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58a2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            Preview
+          </a>
+          <a class="pf-btn pf-btn-dl" href="https://drive.google.com/file/d/1OcgZwIRSo1OzwyTZ_hugN21pWrTMpS-S/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </a>
+        </div>
+      </div>
+
+    </div>
   </div>
 </section>
 
 <!-- ─── BROWSE SECTION ──────────────────────────────────────────────── -->
 <div id="browse">
   <div class="section-header">
-    <h2 class="section-title">Browse Resources</h2>
+    <h2 class="section-title">Faxco77assets</h2>
     <p class="section-sub">Click a folder to expand it. Double-click a folder in the right pane to open it.</p>
     <div class="section-rule"></div>
   </div>
@@ -578,22 +734,6 @@
 <script>
 // ─── DATA ────────────────────────────────────────────────────────────────────
 const fileTree = [
-  {
-    id: "project-files", name: "Project Files (AE 2020)", type: "folder",
-    children: [
-      { id:"pf-1", name:"Waguri & Rintaro🤍 - Paro x Maand [Hindi Amv/Edit]!✨", type:"file", fileExt:"rar",
-        downloadUrl:"https://drive.google.com/drive/folders/14ro6Qv2ryxZAMbsy1ldqiiQJWLIIp5Qm?usp=sharing",
-        description:"Waguri & Rintaro - Paro x Maand AMV/Edit.", youtubeUrl:"https://youtu.be/0lNScMqbs-8" },
-      { id:"pf-2", name:"Utahime & Gojo🥰 - Whiskey & Wine!🎵 @XenozEdit Remake [Amv/Edit]!(+Project File)", type:"file", fileExt:"rar",
-        downloadUrl:"https://drive.google.com/file/d/10bL3Q1IpFLLJpZvytSR3DWd56luw7SB0/view",
-        description:"Gojo & Utahime - Wishkey & Wine 4K AMV/Edit.", youtubeUrl:"https://youtu.be/mpRsOq2WckM?si=nxE0wUkWdbJoIQ8S" },
-      { id:"pf-3", name:"Ain't Ready💢 - Maki Vs Zenin Clan🔥 | Flow Badass [Amv/Edit]! 4k (+Free Project File)💫", type:"file", fileExt:"rar",
-        downloadUrl:"#", description:"Maki AMV Flow Style Edit 4K!", youtubeUrl:"https://youtu.be/suyFhct3Zck" },
-      { id:"pf-4", name:"Sung Jin Woo☠️ VS Beru THE ANT KING👑 - Slava Funk 2.0 [Amv/Edit](+Project File)", type:"file", fileExt:"rar",
-        downloadUrl:"https://drive.google.com/file/d/1OcgZwIRSo1OzwyTZ_hugN21pWrTMpS-S/view?usp=drive_link",
-        description:"Sung Chin Woo vs The Ant King Beru 4K AMV/Edit!", youtubeUrl:"https://youtu.be/FtdJw0x-rQ0?si=k7MEW5XVEMY-V9aH" },
-    ]
-  },
   {
     id: "presets", name: "Presets", type: "folder",
     children: [
